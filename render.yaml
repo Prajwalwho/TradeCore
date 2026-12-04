@@ -1,10 +1,6 @@
-# Render Blueprint: creates the API (with the C++ engine), the website, Postgres and Key Value (Redis).
+
+# Render Blueprint: creates the API (with the C++ engine), the website and Key Value (Redis).
 # Settings for a public portfolio demo: no email step, and markets count as open at any hour.
-databases:
-  - name: tradecore-db
-    plan: free
-    databaseName: paper_trading
-    user: trading
 
 services:
   - type: keyvalue
@@ -20,25 +16,17 @@ services:
     dockerContext: .
     envVars:
       - key: DB_HOST
-        fromDatabase:
-          name: tradecore-db
-          property: host
+        sync: false
       - key: DB_PORT
-        fromDatabase:
-          name: tradecore-db
-          property: port
+        sync: false
       - key: DB_USER
-        fromDatabase:
-          name: tradecore-db
-          property: user
+        sync: false
       - key: DB_PASSWORD
-        fromDatabase:
-          name: tradecore-db
-          property: password
+        sync: false
       - key: DB_NAME
-        fromDatabase:
-          name: tradecore-db
-          property: database
+        sync: false
+      - key: DB_SSL
+        sync: false
       - key: REDIS_HOST
         fromService:
           type: keyvalue

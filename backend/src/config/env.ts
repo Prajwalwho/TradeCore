@@ -33,6 +33,7 @@ export const config = {
     user: process.env.DB_USER ?? "trading",
     password: process.env.DB_PASSWORD ?? "trading_dev",
     name: process.env.DB_NAME ?? "paper_trading",
+    ssl: process.env.DB_SSL === "true",
   },
 
   redis: {
