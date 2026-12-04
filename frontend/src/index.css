@@ -571,3 +571,30 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
   .docs-body { grid-template-columns: 1fr; gap: 1rem; }
   .docs-side { position: static; flex-direction: row; flex-wrap: wrap; gap: 0.3rem; }
 }
+
+
+/* ===== mobile fixes: landing and docs top bar, docs menu ===== */
+.show-sm { display: none; }
+
+@media (max-width: 600px) {
+  .hide-sm { display: none; }
+  .show-sm { display: inline; }
+
+  .landing-nav { flex-direction: column; align-items: stretch; gap: 0.75rem; padding: 0.9rem 1rem; }
+  .landing-actions { display: grid; grid-template-columns: 40px 1fr 1fr 1.3fr; gap: 0.5rem; align-items: stretch; }
+  .landing-actions .btn { width: 100%; min-height: 40px; padding: 0.5rem 0.4rem; font-size: 0.88rem; white-space: nowrap; }
+  .landing-actions .icon-btn { width: 40px; height: 40px; }
+}
+
+@media (max-width: 800px) {
+  .docs-side {
+    flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 0.4rem;
+    margin: 0 -1.25rem; padding: 0 1.25rem 0.4rem; scrollbar-width: none;
+  }
+  .docs-side::-webkit-scrollbar { display: none; }
+  .docs-side a {
+    flex: none; white-space: nowrap; padding: 0.4rem 0.9rem; font-size: 0.88rem;
+    border: 1px solid var(--border); border-radius: 999px;
+  }
+  .docs-side a.active { border-color: transparent; }
+}

@@ -55,7 +55,8 @@ export function LandingPage() {
             Log in
           </Link>
           <Link to="/register" className="btn btn-primary">
-            Create free account
+            <span className="hide-sm">Create free account</span>
+            <span className="show-sm">Sign up</span>
           </Link>
         </div>
       </nav>
