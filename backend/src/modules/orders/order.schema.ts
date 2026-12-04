@@ -30,7 +30,7 @@ export const orderResponseSchema = z.object({
   symbol: z.string(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["MARKET", "LIMIT"]),
-  quantity: z.number(),
+      quantity: z.number().int().positive().max(100_000),
   filledQuantity: z.number(),
   price: z.string().nullable(),
   status: z.enum(["PENDING", "PARTIALLY_FILLED", "FILLED", "CANCELLED", "REJECTED"]),

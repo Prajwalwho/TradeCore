@@ -1,8 +1,9 @@
+
 import { z } from "zod";
 
 // bcrypt only uses the first 72 bytes of a password, so longer ones are refused instead of silently cut.
 export const registerUserSchema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().toLowerCase().email(),
   password: z.string().min(8).max(72),
 });
 
@@ -21,7 +22,7 @@ export const registerResponseSchema = z.object({
 });
 
 export const loginUserSchema = z.object({
-  email: z.string().email(),
+  email: z.string().trim().toLowerCase().email(),
   password: z.string(),
 });
 
@@ -51,7 +52,9 @@ export const refreshResponseSchema = z.object({
 
 export const verifyEmailSchema = z.object({ token: z.string().min(10) });
 
-export const forgotPasswordSchema = z.object({ email: z.string().email() });
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().toLowerCase().email(),
+});
 
 export const resetPasswordSchema = z.object({
   token: z.string().min(10),

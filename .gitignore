@@ -13,6 +13,8 @@ engine/build/
 # Environment variables
 .env
 .env.*
+!.env.prod.example
+!.env.example
 
 # IDE
 .vscode/
