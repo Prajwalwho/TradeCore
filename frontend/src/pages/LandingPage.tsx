@@ -13,7 +13,7 @@ import type { PricePoint } from "../lib/market-api";
 
 const SHOWCASE = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "AAPL"];
 
-type PublicStats = { traders: number; trades: number };
+type PublicStats = { traders: number; trades: number; stocks: number };
 
 export function LandingPage() {
   const [prices, setPrices] = useState<PricePoint[]>([]);
@@ -75,19 +75,6 @@ export function LandingPage() {
             </Link>
           </div>
           <p className="hero-note">Prices may be delayed by a few minutes.</p>
-
-          {stats && stats.traders > 0 && (
-            <p className="hero-stats">
-              <b>{stats.traders.toLocaleString("en-IN")}</b>{" "}
-              {stats.traders === 1 ? "trader has" : "traders have"} joined
-              {stats.trades > 0 && (
-                <>
-                  {" "}
-                  · <b>{stats.trades.toLocaleString("en-IN")}</b> trades matched so far
-                </>
-              )}
-            </p>
-          )}
         </div>
 
         {rows.length > 0 && (
@@ -132,6 +119,44 @@ export function LandingPage() {
         <span className="blob b" />
         <CandleBackdrop className="hero-bg" />
       </section>
+
+      {stats && (
+        <section className="band" aria-label="TradeCore in numbers">
+          <div className="band-inner">
+            <div className="band-item">
+              <span className="band-num">
+                {stats.traders.toLocaleString("en-IN")}
+              </span>
+              <span className="band-label">
+                {stats.traders === 1 ? "Trader joined" : "Traders joined"}
+              </span>
+            </div>
+
+            <div className="band-item">
+              <span className="band-num">
+                {stats.trades.toLocaleString("en-IN")}
+              </span>
+              <span className="band-label">
+                {stats.trades === 1 ? "Trade matched" : "Trades matched"}
+              </span>
+            </div>
+
+            <div className="band-item">
+              <span className="band-num">{stats.stocks ?? 45}</span>
+              <span className="band-label">
+                Indian &amp; US stocks to trade
+              </span>
+            </div>
+
+            <div className="band-item">
+              <span className="band-num">₹10 Lakh</span>
+              <span className="band-label">
+                Virtual cash for every trader
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <h2>What you can do</h2>

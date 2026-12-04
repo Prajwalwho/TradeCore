@@ -4,8 +4,9 @@ import { db } from "../../db/postgres.js";
 import { trades, users } from "../../db/schema.js";
 import { MM_EMAIL } from "../market-maker/market-maker.service.js";
 import { successResponse } from "../../utils/response.js";
+import { CATALOG } from "../../config/catalog.js";
 
-type PublicStats = { traders: number; trades: number };
+type PublicStats = { traders: number; trades: number; stocks: number };
 
 const CACHE_MS = 5 * 60_000;
 let cached: { at: number; data: PublicStats } | null = null;
@@ -26,7 +27,7 @@ async function load(): Promise<PublicStats> {
     );
   const [t] = await db.select({ n: count() }).from(trades);
 
-  const data = { traders: u?.n ?? 0, trades: t?.n ?? 0 };
+   const data = { traders: u?.n ?? 0, trades: t?.n ?? 0, stocks: CATALOG.length };
   cached = { at: Date.now(), data };
   return data;
 }
@@ -38,7 +39,7 @@ export const statsRoutes: FastifyPluginAsyncZod = async (app) => {
       data = await load();
     } catch {
       // A database hiccup must never break the landing page: serve the last known numbers.
-      data = cached?.data ?? { traders: 0, trades: 0 };
+      data = cached?.data ?? { traders: 0, trades: 0, stocks: CATALOG.length };
     }
     reply.header("Cache-Control", "public, max-age=300");
     return successResponse(data);
