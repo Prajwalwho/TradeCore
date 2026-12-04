@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /portfolio
+Disallow: /trades
+Disallow: /trade/
+Disallow: /tools
+Disallow: /profile
+Disallow: /reset-password
+Disallow: /verify-email
+
+Sitemap: https://tradecore-prajwal-web.onrender.com/sitemap.xml
