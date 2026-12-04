@@ -598,3 +598,18 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
   }
   .docs-side a.active { border-color: transparent; }
 }
+
+
+
+/* ===== blog ===== */
+.blog-wrap { margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.blog-list { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.blog-card { display: block; padding: 1.25rem 1.4rem; text-decoration: none !important; color: var(--text); transition: border-color 0.2s; }
+.blog-card:hover { border-color: var(--accent); }
+.blog-card h4 { font-size: 1.15rem; margin: 0.35rem 0; }
+.blog-card p { margin: 0 0 0.6rem; color: var(--muted); }
+.blog-card small { color: var(--muted); }
+.blog-tag { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-size: 0.78rem; font-weight: 700; }
+.blog-write { padding: 1.4rem; }
+.blog-write h3 { margin-top: 0; }
+.blog-write ul { margin-bottom: 1rem; }

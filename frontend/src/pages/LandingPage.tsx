@@ -218,7 +218,7 @@ export function LandingPage() {
       </section>
 
       <footer className="footer">
-        {APP_NAME} is a learning project. <Link to="/docs">Read the docs</Link>
+        {APP_NAME} is a learning project. <Link to="/docs">Docs</Link> · <Link to="/blog">Blog</Link>
       </footer>
     </div>
   );
