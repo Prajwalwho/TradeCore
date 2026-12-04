@@ -48,6 +48,9 @@ export function LandingPage() {
         </span>
         <div className="landing-actions">
           <ThemeToggle />
+          <Link to="/docs" className="btn btn-ghost">
+            Docs
+          </Link>
           <Link to="/login" className="btn btn-ghost">
             Log in
           </Link>
@@ -213,7 +216,9 @@ export function LandingPage() {
         </ul>
       </section>
 
-      <footer className="footer">{APP_NAME} is a learning project.</footer>
+      <footer className="footer">
+        {APP_NAME} is a learning project. <Link to="/docs">Read the docs</Link>
+      </footer>
     </div>
   );
 }
