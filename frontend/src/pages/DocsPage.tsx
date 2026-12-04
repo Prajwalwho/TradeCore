@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import { PublicNav } from "../components/PublicNav";
 import { APP_NAME } from "../brand";
-import { Logo } from "../components/Logo";
-import { ThemeToggle } from "../components/ThemeToggle";
 import { DOCS, type Block } from "./docs-content";
 
 function renderBlock(b: Block, i: number) {
@@ -41,22 +40,7 @@ export function DocsPage() {
 
   return (
     <div className="docs">
-      <nav className="landing-nav">
-        <Link to="/" className="brand">
-          <Logo size={30} />
-          <span>{APP_NAME}</span>
-        </Link>
-        <div className="landing-actions">
-          <ThemeToggle />
-          <Link to="/login" className="btn btn-ghost">
-            Log in
-          </Link>
-          <Link to="/register" className="btn btn-primary">
-            <span className="hide-sm">Create free account</span>
-            <span className="show-sm">Sign up</span>
-          </Link>
-        </div>
-      </nav>
+      <PublicNav />
 
       <div className="docs-body">
         <aside className="docs-side">

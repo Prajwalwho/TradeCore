@@ -19,6 +19,7 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { ToolsPage } from "./pages/ToolsPage";
 import { DocsPage } from "./pages/DocsPage";
 import { BlogPage } from "./pages/BlogPage";
+import { ContributePage } from "./pages/ContributePage";
 
 // A new page always opens at the top, instead of staying scrolled where the last page was.
 function ScrollToTop() {
@@ -59,6 +60,7 @@ export default function App() {
               <Route path="/trades" element={<TradesPage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/contribute" element={<ContributePage />} />
               <Route path="/tools" element={<ToolsPage />} />
             </Route>
           </Route>

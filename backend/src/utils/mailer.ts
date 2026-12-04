@@ -4,11 +4,12 @@ export type Email = {
   to: string;
   subject: string;
   text: string;
+  replyTo?: string;
 };
 
 // Sends through Brevo when it is configured. Otherwise it prints the email in the terminal, so demos work
-// without any email account. It never throws: a failed email must not break registration or password reset.
-export async function sendEmail(email: Email): Promise<void> {
+// without any email account. It never throws: it returns true when the email was accepted or printed.
+export async function sendEmail(email: Email): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY;
   const senderEmail = process.env.BREVO_SENDER_EMAIL ?? process.env.MAIL_FROM_EMAIL;
   const senderName = process.env.BREVO_SENDER_NAME ?? process.env.MAIL_FROM_NAME ?? "TradeCore";
@@ -17,7 +18,7 @@ export async function sendEmail(email: Email): Promise<void> {
   // bounces can get a sender restricted, so tests must never send anything.
   if (process.env.DB_NAME === "paper_trading_test") {
     console.log(`[email] (test run, not sent) "${email.subject}" for ${email.to}`);
-    return;
+    return true;
   }
 
   if (!apiKey || !senderEmail || apiKey.startsWith("paste-")) {
@@ -26,7 +27,7 @@ export async function sendEmail(email: Email): Promise<void> {
     console.log(`Subject: ${email.subject}`);
     console.log(email.text);
     console.log("===============================================================================\n");
-    return;
+    return true;
   }
 
   try {
@@ -42,6 +43,7 @@ export async function sendEmail(email: Email): Promise<void> {
         to: [{ email: email.to }],
         subject: email.subject,
         textContent: email.text,
+        ...(email.replyTo ? { replyTo: { email: email.replyTo } } : {}),
       }),
       signal: AbortSignal.timeout(10_000),
     });
@@ -49,11 +51,13 @@ export async function sendEmail(email: Email): Promise<void> {
     if (!response.ok) {
       const details = await response.text().catch(() => "");
       console.error(`[email] Brevo rejected "${email.subject}" (${response.status}): ${details.slice(0, 300)}`);
-      return;
+      return false;
     }
 
     console.log(`[email] "${email.subject}" accepted by Brevo for ${email.to}`);
+    return true;
   } catch (err) {
     console.error("[email] could not send email", err);
+    return false;
   }
 }

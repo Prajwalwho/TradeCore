@@ -24,6 +24,7 @@ import { moversRoutes } from "./modules/movers/movers.routes.js";
 import { newsRoutes } from "./modules/news/news.routes.js";
 import { marketMapRoutes } from "./modules/market-map/market-map.routes.js";
 import { statsRoutes } from "./modules/stats/stats.routes.js";
+import { contributeRoutes } from "./modules/contribute/contribute.routes.js";
 import cors from "@fastify/cors";
 
 export function buildApp() {
@@ -58,6 +59,7 @@ export function buildApp() {
   app.register(newsRoutes);
   app.register(marketMapRoutes);
   app.register(statsRoutes);
+  app.register(contributeRoutes);
 
   return app;
 }

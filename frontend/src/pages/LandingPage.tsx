@@ -2,14 +2,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { APP_NAME } from "../brand";
-import { Logo } from "../components/Logo";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { PublicNav } from "../components/PublicNav";
 import { PriceCell } from "../components/PriceCell";
 import { TickerTapeView } from "../components/TickerTape";
 import { CandleBackdrop } from "../components/CandleBackdrop";
 import { apiFetch } from "../lib/api-client";
 import { avatarColor, initials } from "../lib/avatar";
 import type { PricePoint } from "../lib/market-api";
+import { POSTS } from "./blog-content";
 
 const SHOWCASE = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "AAPL"];
 
@@ -41,25 +41,7 @@ export function LandingPage() {
 
   return (
     <div className="landing">
-      <nav className="landing-nav">
-        <span className="brand">
-          <Logo size={30} />
-          <span>{APP_NAME}</span>
-        </span>
-        <div className="landing-actions">
-          <ThemeToggle />
-          <Link to="/docs" className="btn btn-ghost">
-            Docs
-          </Link>
-          <Link to="/login" className="btn btn-ghost">
-            Log in
-          </Link>
-          <Link to="/register" className="btn btn-primary">
-            <span className="hide-sm">Create free account</span>
-            <span className="show-sm">Sign up</span>
-          </Link>
-        </div>
-      </nav>
+      <PublicNav />
 
       <TickerTapeView items={prices} />
 
@@ -67,8 +49,9 @@ export function LandingPage() {
         <div>
           <h1>Learn to trade with real market prices and no real risk.</h1>
           <p className="lead">
-            Buy and sell Indian and US stocks with ₹10,00,000 of virtual cash. Your orders are matched in a real
-            order book, and your profit and loss update as prices move.
+            Buy and sell Indian and US stocks with ₹10,00,000 of virtual cash.
+            Your orders are matched in a real order book, and your profit and
+            loss update as prices move.
           </p>
           <div className="hero-cta">
             <Link to="/register" className="btn btn-primary btn-lg">
@@ -90,11 +73,14 @@ export function LandingPage() {
               </span>
             </div>
             {rows.map((p) => {
-              const change = p.previousClose ? p.price - p.previousClose : null;
+              const change = p.previousClose
+                ? p.price - p.previousClose
+                : null;
               const pct =
                 change !== null && p.previousClose
                   ? (change / p.previousClose) * 100
                   : null;
+
               return (
                 <div key={p.symbol} className="live-row">
                   <span
@@ -168,7 +154,8 @@ export function LandingPage() {
           <div className="feature-row">
             <h4>Trade with market and limit orders</h4>
             <p>
-              Orders match by price and time, with partial fills and cancellation, just like on an exchange.
+              Orders match by price and time, with partial fills and
+              cancellation, just like on an exchange.
             </p>
           </div>
           <div className="feature-row">
@@ -177,17 +164,54 @@ export function LandingPage() {
           </div>
           <div className="feature-row">
             <h4>Track your profit and loss</h4>
-            <p>See average cost, realized and unrealized profit, and every closed trade.</p>
+            <p>
+              See average cost, realized and unrealized profit, and every
+              closed trade.
+            </p>
           </div>
           <div className="feature-row">
             <h4>Follow Indian and US stocks together</h4>
-            <p>US prices are shown in rupees at the live exchange rate, so you keep one balance.</p>
+            <p>
+              US prices are shown in rupees at the live exchange rate, so you
+              keep one balance.
+            </p>
           </div>
           <div className="feature-row">
             <h4>Learn as you go</h4>
-            <p>Short lessons on order types, spread and profit and loss, with market movers and news.</p>
+            <p>
+              Short lessons on order types, spread and profit and loss, with
+              market movers and news.
+            </p>
           </div>
         </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <h2>From the blog</h2>
+          <Link to="/blog" className="btn btn-ghost btn-sm">
+            All posts →
+          </Link>
+        </div>
+        <div className="blog-grid">
+          {POSTS.slice(0, 3).map((p) => (
+            <Link
+              key={p.slug}
+              to={`/blog/${p.slug}`}
+              className="card blog-card"
+            >
+              <span className="blog-tag">{p.tag}</span>
+              <h4>{p.title}</h4>
+              <p>{p.summary}</p>
+              <small>{p.author}</small>
+            </Link>
+          ))}
+        </div>
+        <p className="blog-teaser">
+          Have a lesson, a question or a mistake to share?{" "}
+          <Link to="/register">Create a free account</Link>, confirm your email,
+          and send it to us from inside the app.
+        </p>
       </section>
 
       <section className="section">
@@ -203,7 +227,9 @@ export function LandingPage() {
           </div>
           <div className="card step">
             <h4>Place your first order</h4>
-            <p>Pick a stock from your watchlist and buy it with virtual cash.</p>
+            <p>
+              Pick a stock from your watchlist and buy it with virtual cash.
+            </p>
           </div>
         </div>
       </section>
@@ -211,14 +237,20 @@ export function LandingPage() {
       <section className="section">
         <h2>What to keep in mind</h2>
         <ul className="limits">
-          <li>All money is virtual. No order is ever sent to a real exchange.</li>
-          <li>Prices are delayed and come from an unofficial source, so they can be wrong or missing.</li>
+          <li>
+            All money is virtual. No order is ever sent to a real exchange.
+          </li>
+          <li>
+            Prices are delayed and come from an unofficial source, so they can
+            be wrong or missing.
+          </li>
           <li>This is for practice. It is not investment advice.</li>
         </ul>
       </section>
 
       <footer className="footer">
-        {APP_NAME} is a learning project. <Link to="/docs">Docs</Link> · <Link to="/blog">Blog</Link>
+        {APP_NAME} is a learning project.{" "}
+        <Link to="/docs">Docs</Link> · <Link to="/blog">Blog</Link>
       </footer>
     </div>
   );

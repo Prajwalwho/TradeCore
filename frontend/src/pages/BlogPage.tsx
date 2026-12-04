@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { APP_NAME, CONTACT_EMAIL } from "../brand";
-import { Logo } from "../components/Logo";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { PublicNav } from "../components/PublicNav";
 import type { Block } from "./docs-content";
 import { POSTS } from "./blog-content";
 
@@ -46,25 +45,7 @@ export function BlogPage() {
 
   return (
     <div className="docs">
-      <nav className="landing-nav">
-        <Link to="/" className="brand">
-          <Logo size={30} />
-          <span>{APP_NAME}</span>
-        </Link>
-        <div className="landing-actions">
-          <ThemeToggle />
-          <Link to="/docs" className="btn btn-ghost">
-            Docs
-          </Link>
-          <Link to="/login" className="btn btn-ghost">
-            Log in
-          </Link>
-          <Link to="/register" className="btn btn-primary">
-            <span className="hide-sm">Create free account</span>
-            <span className="show-sm">Sign up</span>
-          </Link>
-        </div>
-      </nav>
+      <PublicNav />
 
       <main className="docs-main blog-wrap">
         {!slug && (

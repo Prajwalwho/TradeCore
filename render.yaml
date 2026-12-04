@@ -55,6 +55,8 @@ services:
         sync: false
       - key: BREVO_SENDER_NAME
         value: TradeCore
+      - key: CONTRIBUTE_TO_EMAIL
+        sync: false
 
   - type: web
     name: tradecore-prajwal-web

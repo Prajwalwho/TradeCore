@@ -1,3 +1,4 @@
+
 import { createContext, useContext, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -10,12 +11,16 @@ import { TickerTape } from "./TickerTape";
 import { IndexTicker } from "./IndexTicker";
 import { VerifyBanner } from "./VerifyBanner";
 
-const NAV = [
+type NavItem = { to: string; label: string; extra?: boolean };
+
+const NAV: NavItem[] = [
   { to: "/dashboard", label: "Watchlist" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/trades", label: "Trades" },
   { to: "/tools", label: "Tools" },
   { to: "/profile", label: "Profile" },
+  { to: "/blog", label: "Blog", extra: true },
+  { to: "/contribute", label: "Write for us", extra: true },
 ];
 
 const InShell = createContext(false);
@@ -40,7 +45,11 @@ function Shell({ children }: { children: ReactNode }) {
 
           <nav className="app-nav">
             {NAV.map((item) => (
-              <NavLink key={item.to} to={item.to}>
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={item.extra ? "extra" : undefined}
+              >
                 {item.label}
               </NavLink>
             ))}
@@ -54,7 +63,9 @@ function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
+
       <VerifyBanner />
+
       <div className="market-strip">
         <div className="market-strip-inner">
           <IndexTicker />
@@ -62,14 +73,22 @@ function Shell({ children }: { children: ReactNode }) {
           <MarketStatusBar />
         </div>
       </div>
+
       <TickerTape />
+
       <main className="app-main">{children}</main>
+
+      <footer className="app-footer">
+        <Link to="/docs">Docs</Link>
+        <Link to="/blog">Blog</Link>
+        <Link to="/contribute">Write for us</Link>
+      </footer>
     </div>
   );
 }
 
 // The menu, market strip and ticker tape stay mounted while you move between pages,
-// so nothing reloads or jumps. Pages keep using <Layout>; inside the shell it just passes through.
+// so nothing reloads or jumps. Pages keep using Layout; inside the shell it just passes through.
 export function AppLayout() {
   return (
     <Shell>

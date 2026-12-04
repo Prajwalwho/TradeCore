@@ -8,5 +8,6 @@ Disallow: /tools
 Disallow: /profile
 Disallow: /reset-password
 Disallow: /verify-email
+Disallow: /contribute
 
 Sitemap: https://tradecore-prajwal-web.onrender.com/sitemap.xml

@@ -13,6 +13,9 @@ export const config = {
 
   jwtSecret: process.env.JWT_SECRET ?? "",
 
+  // Where "Write for us" messages are delivered.
+  contributeTo: process.env.CONTRIBUTE_TO_EMAIL ?? "",
+
   // Where the website lives. Used to build the links inside emails.
   appUrl: process.env.APP_URL ?? "http://localhost:5173",
 
@@ -63,3 +66,5 @@ export const config = {
 if (!config.jwtSecret) {
   throw new Error("JWT_SECRET is not set in environment variables");
 }
+
+
