@@ -4,7 +4,7 @@ import { orderService } from "../orders/order.service.js";
 import { amoRepository, type AmoRow } from "./amo.repository.js";
 import { AppError } from "../../utils/app-error.js";
 import { centsToDecimal, priceToCents } from "../../utils/money.js";
-import { exchangeFor, isExchangeOpen } from "../../config/exchanges.js";
+import { EXCHANGES, exchangeFor, isExchangeOpen, type ExchangeCode } from "../../config/exchanges.js";
 import type { PlaceOrderInput } from "../orders/order.schema.js";
 
 function toResponse(amo: AmoRow, symbol: string) {
@@ -22,6 +22,9 @@ function toResponse(amo: AmoRow, symbol: string) {
 }
 
 async function runDue(): Promise<void> {
+  // AMOs only run while their exchange is open, so skip the database entirely when both are closed.
+  if (!(Object.keys(EXCHANGES) as ExchangeCode[]).some((code) => isExchangeOpen(code))) return;
+  
   const rows = await amoRepository.listScheduled();
   for (const { amo, symbol } of rows) {
     const exchange = exchangeFor(symbol);

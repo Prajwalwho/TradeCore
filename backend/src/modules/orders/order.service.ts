@@ -15,6 +15,7 @@ import { positionRepository } from "../positions/position.repository.js";
 import { db } from "../../db/postgres.js";
 import { config } from "../../config/env.js";
 import { EXCHANGES, exchangeFor, isExchangeOpen } from "../../config/exchanges.js";
+import { markActivity } from "../../utils/activity.js";
 
 // Funds check -> persist -> match -> settle must not interleave between orders,
 // or two orders could both pass the same funds check.
@@ -187,7 +188,8 @@ async function cancelOrderNow(userId: string, orderId: string, reconcile = false
 }
 
 export const orderService = {
-  placeOrder(userId: string, input: PlaceOrderInput) {
+    placeOrder(userId: string, input: PlaceOrderInput) {
+    markActivity();
     return runExclusively(() => placeOrderNow(userId, input));
   },
 

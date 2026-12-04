@@ -1,0 +1,11 @@
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 3-9 * * 1-5"    # NSE hours, in UTC
+    - cron: "*/10 13-20 * * 1-5"  # US hours, in UTC
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 https://tradecore-prajwal-api.onrender.com/health
