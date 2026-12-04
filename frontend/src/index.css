@@ -527,3 +527,8 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 
 /* ===== "server is waking up" banner (free hosting) ===== */
 .wake-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0.6rem 1rem; text-align: center; font-weight: 700; font-size: 0.9rem; background: var(--warn-bg); color: var(--warn-text); border-bottom: 1px solid var(--warn-border); }
+
+
+/* ===== landing page counter ===== */
+.hero-stats { margin-top: 0.6rem; font-size: 0.95rem; color: var(--muted); }
+.hero-stats b { color: var(--text); font-weight: 800; }

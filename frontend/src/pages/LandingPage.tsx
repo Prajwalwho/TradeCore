@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { APP_NAME } from "../brand";
@@ -12,8 +13,11 @@ import type { PricePoint } from "../lib/market-api";
 
 const SHOWCASE = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "AAPL"];
 
+type PublicStats = { traders: number; trades: number };
+
 export function LandingPage() {
   const [prices, setPrices] = useState<PricePoint[]>([]);
+  const [stats, setStats] = useState<PublicStats | null>(null);
 
   useEffect(() => {
     const load = () =>
@@ -23,6 +27,12 @@ export function LandingPage() {
     load();
     const id = setInterval(load, 15_000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    apiFetch<PublicStats>("/public-stats")
+      .then(setStats)
+      .catch(() => {});
   }, []);
 
   const rows = SHOWCASE.map((s) => prices.find((p) => p.symbol === s)).filter(
@@ -65,6 +75,19 @@ export function LandingPage() {
             </Link>
           </div>
           <p className="hero-note">Prices may be delayed by a few minutes.</p>
+
+          {stats && stats.traders > 0 && (
+            <p className="hero-stats">
+              <b>{stats.traders.toLocaleString("en-IN")}</b>{" "}
+              {stats.traders === 1 ? "trader has" : "traders have"} joined
+              {stats.trades > 0 && (
+                <>
+                  {" "}
+                  · <b>{stats.trades.toLocaleString("en-IN")}</b> trades matched so far
+                </>
+              )}
+            </p>
+          )}
         </div>
 
         {rows.length > 0 && (
@@ -77,10 +100,16 @@ export function LandingPage() {
             </div>
             {rows.map((p) => {
               const change = p.previousClose ? p.price - p.previousClose : null;
-              const pct = change !== null && p.previousClose ? (change / p.previousClose) * 100 : null;
+              const pct =
+                change !== null && p.previousClose
+                  ? (change / p.previousClose) * 100
+                  : null;
               return (
                 <div key={p.symbol} className="live-row">
-                  <span className="avatar sm" style={{ background: avatarColor(p.symbol) }}>
+                  <span
+                    className="avatar sm"
+                    style={{ background: avatarColor(p.symbol) }}
+                  >
                     {initials(p.symbol)}
                   </span>
                   <span className="live-sym">{p.symbol}</span>
@@ -109,7 +138,9 @@ export function LandingPage() {
         <div className="feature-list">
           <div className="feature-row">
             <h4>Trade with market and limit orders</h4>
-            <p>Orders match by price and time, with partial fills and cancellation, just like on an exchange.</p>
+            <p>
+              Orders match by price and time, with partial fills and cancellation, just like on an exchange.
+            </p>
           </div>
           <div className="feature-row">
             <h4>Queue orders while the market is closed</h4>
