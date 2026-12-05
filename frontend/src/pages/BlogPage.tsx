@@ -1,6 +1,8 @@
+
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { APP_NAME, CONTACT_EMAIL } from "../brand";
+import { APP_NAME } from "../brand";
+import { useAuth } from "../context/AuthContext";
 import { PublicNav } from "../components/PublicNav";
 import type { Block } from "./docs-content";
 import { POSTS } from "./blog-content";
@@ -19,11 +21,14 @@ function renderBlock(b: Block, i: number) {
 }
 
 const fmtDate = (d: string) =>
-  new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-
-const submitLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("TradeCore blog submission")}`;
+  new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 export function BlogPage() {
+  const { isAuthenticated } = useAuth();
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? POSTS.find((p) => p.slug === slug) : null;
 
@@ -31,12 +36,15 @@ export function BlogPage() {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     const oldTitle = document.title;
     const oldDescription = meta?.content ?? "";
+
     document.title = post ? `${post.title} – ${APP_NAME}` : `Blog – ${APP_NAME}`;
+
     if (meta) {
       meta.content = post
         ? post.summary
         : "Lessons, behind-the-scenes notes and beginner stories from the TradeCore paper trading community.";
     }
+
     return () => {
       document.title = oldTitle;
       if (meta) meta.content = oldDescription;
@@ -51,7 +59,9 @@ export function BlogPage() {
         {!slug && (
           <>
             <h1>Blog</h1>
-            <p className="docs-lead">Lessons, behind-the-scenes notes and beginner stories.</p>
+            <p className="docs-lead">
+              Lessons, behind-the-scenes notes and beginner stories.
+            </p>
 
             <div className="blog-list">
               {POSTS.map((p) => (
@@ -67,18 +77,21 @@ export function BlogPage() {
             </div>
 
             <section className="card blog-write">
-              <h3>Write for us</h3>
+              <h3>Want to contribute?</h3>
               <p>
-                Are you a trader or teacher who can explain something clearly? Or a beginner who made a mistake others can learn from? Send us your story and we may publish it with your name.
+                Only signed-in members with a confirmed email can send us a blog
+                post, a question or a solution. We read every submission before
+                anything is published.
               </p>
-              <ul>
-                <li>Teach, explain or tell a real story. No stock tips, calls or promotions.</li>
-                <li>Keep it under 700 words, in your own words.</li>
-                <li>Tell us the name you want shown. We read every submission before anything goes live.</li>
-              </ul>
-              <a href={submitLink} className="btn btn-primary">
-                Send us your post
-              </a>
+              {isAuthenticated ? (
+                <Link to="/contribute" className="btn btn-primary">
+                  Write for us
+                </Link>
+              ) : (
+                <Link to="/register" className="btn btn-primary">
+                  Create a free account
+                </Link>
+              )}
             </section>
           </>
         )}
@@ -107,7 +120,9 @@ export function BlogPage() {
         )}
       </main>
 
-      <footer className="footer">{APP_NAME} is a learning project. Virtual money only. Not investment advice.</footer>
+      <footer className="footer">
+        {APP_NAME} is a learning project. Virtual money only. Not investment advice.
+      </footer>
     </div>
   );
 }

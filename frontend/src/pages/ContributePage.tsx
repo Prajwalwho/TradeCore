@@ -1,8 +1,11 @@
+
 import { useEffect, useState, type FormEvent } from "react";
 import { Layout } from "../components/Layout";
 import { ApiError } from "../lib/api-client";
 import { fetchMe, type Me } from "../lib/auth-extra-api";
 import { sendContribution, type ContributeKind } from "../lib/contribute-api";
+
+const MAX_WORDS = 600;
 
 const KINDS: { value: ContributeKind; title: string; text: string }[] = [
   { value: "BLOG", title: "Write a blog post", text: "Teach something you know, or share a trading mistake others can learn from." },
@@ -26,7 +29,10 @@ export function ContributePage() {
     fetchMe().then(setMe).catch(() => {});
   }, []);
 
-  const verified = me?.emailVerified ?? true; // the server checks again, so never trust only this
+  const verified = me?.emailVerified ?? true;
+
+  const words = message.trim() ? message.trim().split(/\s+/).length : 0;
+  const tooLong = words > MAX_WORDS;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -75,6 +81,7 @@ export function ContributePage() {
       <div className="card contrib-rules">
         <h3>What we publish</h3>
         <ul>
+          <li>Keep it under 600 words. Short and clear beats long.</li>
           <li>Clear, honest content that helps beginners learn how markets and trading work.</li>
           <li>Real mistakes and what you learned from them.</li>
           <li>We do not publish stock tips, "buy this" calls, promotions, links to other products, or abusive or off-topic text.</li>
@@ -107,11 +114,11 @@ export function ContributePage() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               minLength={20}
-              maxLength={6000}
+              maxLength={5000}
               rows={10}
               required
             />
-            <small>{message.length} / 6000</small>
+            <small className={tooLong ? "error" : ""}>{words} / {MAX_WORDS} words</small>
           </label>
           <label>
             Name to show if we publish it (optional)
@@ -121,7 +128,7 @@ export function ContributePage() {
             <input type="checkbox" checked={canPublish} onChange={(e) => setCanPublish(e.target.checked)} />
             <span>You may publish this, lightly edited, under the name above if you select it.</span>
           </label>
-          <button type="submit" className="btn btn-primary" disabled={busy || !verified}>
+          <button type="submit" className="btn btn-primary" disabled={busy || !verified || tooLong}>
             {busy ? "Sending..." : "Send to the TradeCore team"}
           </button>
         </form>

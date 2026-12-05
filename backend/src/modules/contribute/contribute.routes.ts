@@ -1,3 +1,4 @@
+
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { requireAuth } from "../../middleware/auth.js";
@@ -17,7 +18,7 @@ const LABEL = {
 const bodySchema = z.object({
   kind: z.enum(["BLOG", "QUESTION", "SOLUTION", "FEEDBACK"]),
   title: z.string().trim().min(3).max(120),
-  message: z.string().trim().min(20).max(6000),
+  message: z.string().trim().min(20).max(5000),
   displayName: z.string().trim().max(60).optional(),
   canPublish: z.boolean(),
 });
@@ -52,6 +53,11 @@ export const contributeRoutes: FastifyPluginAsyncZod = async (app) => {
       }
 
       const { kind, title, message, displayName, canPublish } = request.body;
+
+      const wordCount = message.split(/\s+/).filter(Boolean).length;
+      if (wordCount > 600) {
+        throw new AppError("Please keep your message to 600 words or fewer.", 400);
+      }
 
       const ok = await sendEmail({
         to: config.contributeTo,
