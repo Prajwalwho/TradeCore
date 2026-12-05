@@ -13,6 +13,28 @@ export type Post = {
 // Newest first. To publish a new post, add an object at the top of this list.
 export const POSTS: Post[] = [
   {
+    slug: "what-is-a-breakout-trade-a-beginner-s-guide-to-practising-it",
+    title: "What is a breakout trade? A beginner's guide to practising it",
+    summary: "How breakout trading works, why many breakouts fail, and how to test the idea safely with virtual money.",
+    author: "TradeCore",
+    date: "2026-12-05",
+    tag: "Learn",
+    blocks: [
+      {"type":"p","text":"A breakout happens when a stock's price moves above a level where it has repeatedly stalled, or below a level where it has repeatedly bounced. Traders call the upper level resistance and the lower level support. A breakout trader tries to join the move right after the price pushes through one of them."},
+      {"type":"h","text":"The idea behind it"},
+      {"type":"p","text":"If a price keeps stopping at the same level, many sellers are waiting there. When the price finally passes it, those sellers have been absorbed, and buyers who were waiting for confirmation may rush in. The hope is that the price keeps moving in the same direction for a while."},
+      {"type":"h","text":"What traders look at"},
+      {"type":"ul","items":["A clear level that the price has touched several times, not a level drawn after the fact.","Volume. A breakout on much higher trading volume than usual is considered more convincing than one on thin volume.","A closing price beyond the level, not just a brief spike through it.","A plan written before the trade: where you would exit if you are wrong, and where you would take profit if you are right."]},
+      {"type":"h","text":"An example with invented numbers"},
+      {"type":"p","text":"Imagine a made-up stock that has failed three times to close above ₹100. One day it closes at ₹102 on heavy volume. A breakout trader might buy near ₹102, decide to exit if it falls back to about ₹100 (the failed breakout), and decide in advance where to take profit. The numbers are only for illustration. They are not a prediction or a recommendation."},
+      {"type":"h","text":"Why many breakouts fail"},
+      {"type":"p","text":"Prices often poke above a level and then fall straight back. These false breakouts are common, especially on quiet volume or just before important news. This is why a stop-loss plan matters more than the entry."},
+      {"type":"h","text":"How to practise it in TradeCore"},
+      {"type":"ul","items":["Pick a stock from your watchlist and open its chart. Mark the levels where the price has stalled.","Write down your entry, your exit if you are wrong, and your target before you click anything.","Use a limit order if you want to control your entry price.","Look at your Profile page afterwards. Count how many of your breakouts worked and how many failed."]},
+      {"type":"p","text":"Paper trading hides some real-world costs: real orders can fill at worse prices in fast markets, and real money feels very different. This article is for learning only. It is not investment advice, and it does not recommend any stock."},
+    ],
+  },
+  {
     slug: "how-tradecore-matches-orders",
     title: "How TradeCore matches orders: a look under the hood",
     summary: "A custom C++ matching engine, one order at a time, and a database that never loses a trade.",
